@@ -60,9 +60,10 @@ int main(int argc, char* argv[]) {
         printf("Proposition : %s\n", proposition);
         
         // TODO 2.3: Verification of proposition. If not valid, ask again
-        while (verif_proposition(proposition)){
-            printf("Porposition incorrecte");
+        while (verif_proposition(proposition) && *proposition!=(int)'X'){
+            printf("Porposition incorrecte \n");
             fscanf(input, "%s", proposition);
+            printf("%s\n",proposition);
         }
 
         if (argc > 1) {
@@ -77,9 +78,7 @@ int main(int argc, char* argv[]) {
         //           Compare it to the result in the file.
 
         // TODO 2.2: if the result is "XXXX", the game is won
-    
-        printf("%s\n", result);
-        if (result[PIN-1]==(int)'X'){           // (int)'X' pour récupérer la valeur ASCII du caractère X, afin de la comparé avec la dernière valeur de result qui est lue en int.
+            if (result[PIN-1]==(int)'X'){           // (int)'X' pour récupérer la valeur ASCII du caractère X, afin de la comparé avec la dernière valeur de result qui est lue en int.
             printf("Victoire!");
             break;                              // On sort de la boucle
         }
